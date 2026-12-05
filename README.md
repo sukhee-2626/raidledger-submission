@@ -229,8 +229,10 @@ starts from a clean demo database on every boot.
 | `npm run dev:web` | Start the Studio UI |
 | `npm run judge` | One-command outage drill: runs the 10-raid template, cuts the network and kills the server during raid 4, then checks all eight invariants (exit 0 = survived) |
 | `npm run verify [runId]` | Print the invariant table for a run |
-| `npm test` | Server and game test suites |
-| `npm run typecheck` | Strict TypeScript across server, game and web |
+| `npm test` | Run all 331 tests across `server`, `mock`, and `web` |
+| `npm run typecheck` | Strict TypeScript across `server`, `mock`, and `web` |
+| `npm run build` | Build the code-split production Studio bundle (`web/dist`) |
+| `npm start` | Serve `web/dist` and proxy `/api/*` on a single port (`PORT`, default `8080`) |
 
 **Try to break it:** in the Studio, open **Build**, load *Dead-Base Farmer ×10* and press **Lock & Queue**. Then
 open the **Lab** and use *Kill worker*, *Kill server*, *Network down*, *Gem popup trap*, *Low-loot streak* or
@@ -280,6 +282,17 @@ mock/src/      deterministic raid testbed: rules · renderer · chaos · HTTP AP
 shared/        zod contracts · graph validation · game contract · templates
 scripts/       guardian · outage drill · verify · reset
 ```
+</details>
+
+<details>
+<summary><b>Governance & policies</b></summary>
+
+- [Evaluation Guide](docs/EVALUATION.md) — 60-second verification, rubric map, claim-to-code evidence, and known limitations
+- [Security Policy](SECURITY.md) — trust boundaries, HTTP/sandbox controls, and private vulnerability reporting
+- [Privacy & Data Handling Policy](PRIVACY.md) — local-only SQLite storage, zero telemetry, and webhook secret handling
+- [Support Policy](SUPPORT.md) — supported Node runtime, issue templates, and troubleshooting
+- [Contributing Guide](CONTRIBUTING.md) — local setup, PR checks, and engine correctness rules
+- [Code of Conduct](CODE_OF_CONDUCT.md) & [MIT License](LICENSE)
 </details>
 
 ---
