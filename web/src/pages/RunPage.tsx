@@ -450,7 +450,7 @@ function RunShowcase({ runId, lens, stepId, onToast, onHeaderSlot, system }: Run
     const latestInCurrentRaid = new Map<string, StepView>();
     const latestOverall = new Map<string, StepView>();
 
-    const targetRaid = run.raidIndex > 0 ? run.raidIndex : Math.max(0, ...steps.map((s) => s.raidIndex));
+    const targetRaid = run.raidIndex > 0 ? run.raidIndex : Math.max(0, ...steps.map((s: StepView) => s.raidIndex));
 
     for (const s of steps) {
       counts.set(s.nodeId, (counts.get(s.nodeId) ?? 0) + 1);
@@ -600,7 +600,7 @@ function RunShowcase({ runId, lens, stepId, onToast, onHeaderSlot, system }: Run
   }, [onHeaderSlot, detail, busyAction, handleRunControl, runId]);
 
   const attentionStep = useMemo(
-    () => detail?.steps.find((s) => s.status === 'NEEDS_ATTENTION') ?? null,
+    () => detail?.steps.find((s: StepView) => s.status === 'NEEDS_ATTENTION') ?? null,
     [detail],
   );
 
@@ -976,7 +976,7 @@ function RunShowcase({ runId, lens, stepId, onToast, onHeaderSlot, system }: Run
             </div>
             {activeObservation ? (
               <div className="ocr-chips">
-                {Object.entries(activeObservation.values).map(([region, val]) => (
+                {Object.entries(activeObservation.values).map(([region, val]: [string, number]) => (
                   <span key={region} className="ocr-chip mono">
                     <span className="muted">{region}</span>
                     <strong>{fmtNum(val)}</strong>

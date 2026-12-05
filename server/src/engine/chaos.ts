@@ -17,7 +17,7 @@ import type { ChaosEffect, ChaosPoint, NodeKind } from '../../../shared/types';
 import { withImmediateTx, type DB } from '../db';
 import { appendLeaseEvent, takeChaosFlag, type LeaseCtx } from '../repo';
 
-export const JUDGE_NETWORK_DOWN_MS = 8000;
+export const JUDGE_NETWORK_DOWN_MS = 20000;
 const SERVER_KILL_FALLBACK_MS = 300;
 
 export interface ChaosDeps {

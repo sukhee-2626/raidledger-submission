@@ -39,9 +39,9 @@ export function workflowDefToFlow(
 ): { nodes: RaidFlowNode[]; edges: RaidFlowEdge[] } {
   const errors = opts.errors ?? [];
   const backIds = backEdgeIds(def);
-  const nodeMap = new Map<string, WorkflowNode>(def.nodes.map((n) => [n.id, n]));
+  const nodeMap = new Map<string, WorkflowNode>(def.nodes.map((n: WorkflowNode) => [n.id, n]));
 
-  const nodes: RaidFlowNode[] = def.nodes.map((n) => {
+  const nodes: RaidFlowNode[] = def.nodes.map((n: WorkflowNode) => {
     const nodeErrors = errors.filter((e) => e.nodeId === n.id);
     const live = opts.statusByNode?.get(n.id);
     return {
@@ -59,7 +59,7 @@ export function workflowDefToFlow(
     };
   });
 
-  const edges: RaidFlowEdge[] = def.edges.map((e) => {
+  const edges: RaidFlowEdge[] = def.edges.map((e: WorkflowEdge) => {
     const isBack = backIds.has(e.id);
     const src = nodeMap.get(e.source);
     const loopVariant: 'loop' | 'next' | null = isBack

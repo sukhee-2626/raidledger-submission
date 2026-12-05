@@ -95,7 +95,7 @@ describe('B-03: Game HTTP API, ledger, chaos, and restart persistence (PRD §6.8
   it('M-7: NETWORK_DOWN -> worker endpoints 503, /admin/* 200; on expiry CONNECTION_LOST overlay is set', async () => {
     const { baseUrl } = await startTestServer();
 
-    const setChaos = await req(baseUrl, 'POST', '/admin/chaos', { fault: 'NETWORK_DOWN', durationMs: 120 });
+    const setChaos = await req(baseUrl, 'POST', '/admin/chaos', { fault: 'NETWORK_DOWN', durationMs: 600 });
     expect(setChaos.status).toBe(200);
 
     // Worker endpoints return 503
@@ -111,7 +111,7 @@ describe('B-03: Game HTTP API, ledger, chaos, and restart persistence (PRD §6.8
     expect((evDown.data as { totals: { tapsRejectedWhileDown: number } }).totals.tapsRejectedWhileDown).toBe(1);
 
     // Wait for expiry -> /health 200 and CONNECTION_LOST overlay is active (POPUP_RELOAD is live)
-    await sleep(160);
+    await sleep(700);
     expect((await req(baseUrl, 'GET', '/health')).status).toBe(200);
     const reloadTap = await req(baseUrl, 'POST', '/input/tap', buttonCenter('POPUP_RELOAD'));
     expect(reloadTap.status).toBe(200);

@@ -102,7 +102,7 @@ describe('maybeChaos', () => {
     const { deps, calls } = fakeDeps();
     expect(await maybeChaos(db, claim, 'AFTER_ACTION_BEFORE_CHECKPOINT', at4, deps)).toBe('JUDGE_FULL');
     expect(calls).toEqual([
-      `fetch:http://game.test/admin/chaos:${JSON.stringify({ fault: 'NETWORK_DOWN', durationMs: 8000 })}:flags=0`,
+      `fetch:http://game.test/admin/chaos:${JSON.stringify({ fault: 'NETWORK_DOWN', durationMs: JUDGE_NETWORK_DOWN_MS })}:flags=0`,
       'killParent', 'block:300', 'killSelf',
     ]);
   });

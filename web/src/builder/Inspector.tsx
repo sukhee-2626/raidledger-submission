@@ -373,7 +373,7 @@ function ConditionEditor({
   };
 
   const removeRule = (idx: number) => {
-    onChange({ ...config, rules: config.rules.filter((_, i) => i !== idx) });
+    onChange({ ...config, rules: config.rules.filter((_r, i: number) => i !== idx) });
   };
 
   const addRule = () => {
@@ -409,7 +409,7 @@ function ConditionEditor({
       </div>
 
       <div className="rules-list">
-        {config.rules.map((rule, idx) => (
+        {config.rules.map((rule: Rule, idx: number) => (
           <div key={idx} className="rule-row">
             <select
               aria-label={`Rule ${idx + 1} metric`}

@@ -52,6 +52,8 @@ function defaultColorForKind(kind: AlertKind): string {
     case 'CUSTOM':
     case 'TEST':
       return '#5865F2'; // Discord blurple (5793266)
+    default:
+      return '#57F287';
   }
 }
 

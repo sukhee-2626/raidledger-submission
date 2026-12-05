@@ -2,6 +2,7 @@
   "name": "raidledger",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Unbreakable visual raid automation engine: n8n-style workflows that survive crashes, disconnects and popups",
   "keywords": [

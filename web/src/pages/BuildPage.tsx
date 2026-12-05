@@ -244,12 +244,12 @@ function BuildWorkspace({ workflowId, onToast, onHeaderSlot }: BuildPageProps) {
 
         if (wfRes.status === 'fulfilled') {
           const wf = wfRes.value;
-          const latestInfo = wf.versions.find((v) => v.version === wf.latestVersion) ?? wf.versions[wf.versions.length - 1];
+          const latestInfo = wf.versions.find((v: { version: number }) => v.version === wf.latestVersion) ?? wf.versions[wf.versions.length - 1];
           hydrate(wf.draft, wf.guardrails, wf.name, wf.latestVersion, latestInfo?.contentHash ?? null, true);
         } else {
           const fallbackTpl =
             (tplRes.status === 'fulfilled'
-              ? tplRes.value.find((t) => t.id === workflowId)
+              ? tplRes.value.find((t: { id: string }) => t.id === workflowId)
               : undefined) ?? FALLBACK_TEMPLATE;
           hydrate(fallbackTpl.definition, fallbackTpl.guardrails, fallbackTpl.name, 0, null, false);
         }
@@ -567,7 +567,7 @@ function BuildWorkspace({ workflowId, onToast, onHeaderSlot }: BuildPageProps) {
             guardrails: guardrailsRef.current,
           });
           const latestInfo =
-            res.workflow.versions.find((v) => v.version === res.workflow.latestVersion) ??
+            res.workflow.versions.find((v: { version: number }) => v.version === res.workflow.latestVersion) ??
             res.workflow.versions[res.workflow.versions.length - 1];
           setLatestVersion(res.workflow.latestVersion);
           setLatestHash(latestInfo?.contentHash ?? null);

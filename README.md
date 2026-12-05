@@ -24,7 +24,7 @@ it picks up exactly where it stopped. No finished raid is repeated and no gem is
 
 [Problem](#problem) · [Raid 4](#story) · [Recovery](#recovery) · [Builder](#builder) · [Safety](#safety) ·
 [Debugging](#debugging) · [Architecture](#architecture) · [Quickstart](#quickstart) · [Proof](#proof) ·
-[Evaluate](docs/EVALUATION.md) · [90-second demo](docs/DEMO.md)
+[Evaluate](docs/EVALUATION.md) · [90-second demo](docs/DEMO.md) · [Deploy](docs/DEPLOY.md)
 
 </div>
 

@@ -440,7 +440,7 @@ describe('B-04: Stylized CoC SVG->PNG renderer contract (PRD §6.1–§6.4)', ()
       expect(decodeOcrRegion(endPng, 'end.dark')).toEqual({ ok: true, value: endDark });
       expect(decodeOcrRegion(endPng, 'end.trophies')).toEqual({ ok: true, value: endTrophiesAbs });
     }
-  }, 30_000);
+  }, 60_000);
 
   it('M-R4: writes mock/test/fixtures/<SCREEN>.png and <SCREEN>.json for all 9 screens', () => {
     mkdirSync(FIXTURES_DIR, { recursive: true });

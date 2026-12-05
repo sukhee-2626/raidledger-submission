@@ -41,7 +41,7 @@ export const INPUT_HANDLE = 'in';
 
 /** Target of the edge leaving (nodeId, handle), or null = the run ends here. */
 export function nextNode(def: WorkflowDef, nodeId: string, handle: string): string | null {
-  const e = def.edges.find((x) => x.source === nodeId && x.sourceHandle === handle);
+  const e = def.edges.find((x: WorkflowEdge) => x.source === nodeId && x.sourceHandle === handle);
   return e ? e.target : null;
 }
 
@@ -50,7 +50,7 @@ export function nextNode(def: WorkflowDef, nodeId: string, handle: string): stri
  * Self-loops count as back edges. Edges that are not reachable from the trigger are never back edges.
  */
 export function backEdgeIds(def: WorkflowDef): Set<string> {
-  const ids = new Set(def.nodes.map((n) => n.id));
+  const ids = new Set(def.nodes.map((n: WorkflowNode) => n.id));
   const out = new Map<string, WorkflowEdge[]>();
   for (const e of def.edges) {
     if (!ids.has(e.source) || !ids.has(e.target)) continue;
@@ -118,7 +118,7 @@ export function validateGraph(def: unknown, guardrails: Guardrails): GraphValida
   }
 
   // NO_TRIGGER / MULTIPLE_TRIGGERS
-  const triggers = d.nodes.filter((n) => n.config.kind === 'trigger');
+  const triggers = d.nodes.filter((n: WorkflowNode) => n.config.kind === 'trigger');
   if (triggers.length === 0) errors.push({ code: 'NO_TRIGGER', message: 'the graph needs exactly one Start (trigger) node' });
   for (const t of triggers.slice(1)) {
     errors.push({ code: 'MULTIPLE_TRIGGERS', message: `only one Start node is allowed; "${t.id}" is extra`, nodeId: t.id });

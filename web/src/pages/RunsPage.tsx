@@ -81,7 +81,7 @@ export function RunsPage({ onToast }: RunsPageProps) {
 
       // Enrich the top 15 visible runs with real raid loot & trophies totals from RunDetail
       const top = list.slice(0, 15);
-      const settled = await Promise.allSettled(top.map((r) => api.getRun(r.id, signal)));
+      const settled = await Promise.allSettled(top.map((r: RunSummary) => api.getRun(r.id, signal)));
       if (signal?.aborted) return;
       const nextLoot: Record<string, LootAggregate> = {};
       settled.forEach((res, idx) => {

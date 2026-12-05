@@ -75,6 +75,7 @@ export function runStatusToUi(status: RunStatus): UiStatus {
     case 'PENDING':
       return 'idle';
   }
+  return 'idle';
 }
 
 export function stepStatusToUi(status: StepStatus, opts?: { reused?: boolean; replayed?: boolean }): UiStatus {

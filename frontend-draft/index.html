@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RaidLedger - Visual Raid Automation Engine</title>
+  <link rel="stylesheet" href="https://unpkg.com/lucide-react@latest/fonts/lucide.css">
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --bg-sub: #111118;
+      --fg: #e8e8f0;
+      --muted: #7a7a8a;
+      --accent: #d4a853;
+      --accent-dark: #b89245;
+      --card: #1a1a24;
+      --border: #2a2a3a;
+      --success: #4c9a14;
+      --warning: #e8940c;
+      --danger: #ff5f57;
+    }
+    
+    * {
+      box-sizing: border-box;
+    }
+    
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+    }
+    
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      padding: 0;
+      margin: -1px;
+      border: 0;
+    }
+    
+    .skip-link:focus {
+      left: 0;
+      top: 8px;
+      width: auto;
+      height: auto;
+      padding: 8px;
+      background: var(--accent);
+      color: var(--bg);
+    }
+    
+    nav.rail {
+      background: var(--bg-sub);
+      padding: 1rem 0;
+    }
+    
+    nav.rail a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-right: 1.5rem;
+    }
+    
+    nav.rail a:hover {
+      color: var(--fg);
+    }
+    
+    nav.rail a.is-current {
+      color: var(--accent);
+    }
+    
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    
+    .header {
+      background: var(--bg-sub);
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: var(--muted);
+    }
+    
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--bg);
+      padding: 0.6rem 1.2rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+    
+    .btn:hover {
+      background: var(--accent-dark);
+    }
+    
+    .btn-secondary {
+      background: var(--bg-sub);
+      color: var(--fg);
+    }
+    
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .feature-item {
+      margin-bottom: 1rem;
+    }
+    
+    .feature-item h4 {
+      margin: 0 0 0.25rem 0;
+      font-size: 0.9rem;
+    }
+    
+    .feature-item p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    
+    .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--bg);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin-right: 0.25rem;
+    }
+    
+    @media (max-width: 640px) {
+      nav.rail a {
+        display: block;
+        margin: 0.5rem 0;
+      }
+      .header {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  
+  <header class="header">
+    <nav class="rail" aria-label="Primary navigation">
+      <a href="#build">Build</a>
+      <a href="#runs">Runs</a>
+      <a href="#lab">Lab</a>
+      <a href="#" id="demo-mode">Demo Mode</a>
+    </nav>
+    
+    <div class="skip-link" id="skip-link">
+      Skip to main content
+    </div>
+  </header>
+  
+  <main id="main-content">
+    <div class="card" id="home-screen">
+      <h1>RaidLedger</h1>
+      <p class="muted">Visual raid automation engine for Clash of Clans-style farming</p>
+      <div class="empty-state">
+        <h2>Deploy for the full experience</h2>
+        <p>RaidLedger is a visual raid engine whose real feature is recovery. If the server dies mid-raid, the run resumes without repeating a raid or spending a gem.</p>
+        <button class="btn btn-secondary" onclick="location.href='#build'">Explore Features</button>
+      </div>
+    </div>
+    
+    <section id="build" class="section">
+      <h2 class="section-title">Build Your Raid</h2>
+      <div class="card feature-section">
+        <h3>Visual Canvas</h3>
+        <p>Drag and drop blocks to design your raid workflow: trigger, verify army, search match, condition, deploy pattern, return home, wall dump, loop, and notify.</p>
+        <ul>
+          <li>14 block types for comprehensive raid design</li>
+          <li>Branch on loot thresholds, dead base, trophy range</li>
+          <li>Loop over raids with configurable counts</li>
+          <li>Schedules with cron expressions</li>
+        </ul>
+      </div>
+      
+      <div class="card feature-section">
+        <h3>Guardrails &amp; Safety</h3>
+        <p>Zero-gem lock (always on, cannot be disabled), screen assertion before every tap, max raids limit (1-25), minimum trophy floor, max consecutive skips (15), tap rate limits (5/s, 60 min).</p>
+      </div>
+    </section>
+    
+    <section id="runs" class="section">
+      <h2 class="section-title">How It Works</h2>
+      <div class="card">
+        <p>RaidLedger treats every raid step like a bank transaction. Each step is written to a durable ledger before the next one starts, every irreversible tap is recorded as an intent before it is sent, and every recovery can be checked afterwards against eight invariants.</p>
+        <ol>
+          <li>Design raid loop on canvas, lock it in, and go offline</li>
+          <li>If the server dies mid-raid, the run resumes without repeating a finished raid</li>
+          <li>No gem is ever spent during a recovery</li>
+          <li>Recovery report shows all eight invariants green</li>
+        </ol>
+      </div>
+    </section>
+    
+    <section id="lab" class="section">
+      <h2 class="section-title">Lab - Outage Drills</h3>
+      <div class="card feature-section">
+        <p>Inject faults to test recovery: kill worker, kill server, network down, gem popup trap, low-loot streak, emulator freeze, or the one-click full outage drill.</p>
+        <p>Every outage generates a recovery report covering downtime, reused raids, reconciled intents, and popups handled.</p>
+      </div>
+    </section>
+  </main>
+  
+  <footer style="margin-top: 3rem; padding: 2rem 0; color: var(--muted); text-align: center;">
+    <p>RaidLedger - Unbreakable visual raid automation engine</p>
+    <p>© 2026 RaidLedger. Not affiliated with Supercell. Clash of Clans is a trademark of Supercell. See fan content policy.</p>
+  </footer>
+  
+  <script>
+    // Demo mode toggle
+    const preference = localStorage.getItem('raidledger-demo');
+    const demoBtn = document.getElementById('demo-mode');
+    if (demoBtn) {
+      demoBtn.textContent = preference === 'enabled' ? 'Disable Demo' : 'Enable Demo';
+      demoBtn.addEventListener('click', () => {
+        const newState = !preference === 'enabled';
+        localStorage.setItem('raidledger-demo', newState ? 'enabled' : null);
+        demoBtn.textContent = newState ? 'Disable Demo' : 'Enable Demo';
+        // In a real deployment, this would affect what the UI shows
+        alert(newState 
+          ? 'Demo mode enabled. This showcases RaidLedger features. Full crash recovery runs in the local testbed environment with `npm run judge`.'
+          : 'Demo mode disabled');
+      });
+    }
+  </script>
+</body>
+</html>
