@@ -12,6 +12,7 @@ import {
   rateLimit,
   securityHeaders,
 } from '../src/security';
+import { refuseApi } from '../../scripts/start';
 
 class Denied extends Error {
   constructor(readonly status: number, readonly code: string, message: string) {
@@ -128,5 +129,23 @@ describe('rate limiting', () => {
     expect((await call('GET', '/api/demo/reset')).status).toBe(200);
     clock = 11_000;
     expect((await call('POST', '/api/demo/reset')).status).toBe(200);
+  });
+});
+
+describe('public proxy guard (scripts/start.ts)', () => {
+  it('normalizes IPv4, IPv6, and hostnames with ports in hostName()', () => {
+    expect(hostName('127.0.0.1:4000')).toBe('127.0.0.1');
+    expect(hostName('[::1]:4000')).toBe('[::1]');
+    expect(hostName('  LocalHost:5173 ')).toBe('localhost');
+    expect(hostName(undefined)).toBe('');
+  });
+
+  it('refuses cross-origin or malformed-origin mutations and gates destructive routes unless DEMO_CONTROLS=public', () => {
+    expect(refuseApi('GET', '/api/server/kill', 'https://evil.example', 'app.example.com', false)).toBeNull();
+    expect(refuseApi('POST', '/api/workflows', 'https://app.example.com', 'app.example.com', false)).toBeNull();
+    expect(refuseApi('POST', '/api/workflows', 'https://evil.example', 'app.example.com', true)).toBe('FORBIDDEN_ORIGIN');
+    expect(refuseApi('POST', '/api/workflows', 'not-a-url', 'app.example.com', true)).toBe('FORBIDDEN_ORIGIN');
+    expect(refuseApi('POST', '/api/server/kill', 'https://app.example.com', 'app.example.com', false)).toBe('DEMO_CONTROLS_DISABLED');
+    expect(refuseApi('POST', '/api/server/kill', 'https://app.example.com', 'app.example.com', true)).toBeNull();
   });
 });

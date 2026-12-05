@@ -168,9 +168,9 @@ export default function App() {
         </Suspense>
       </main>
 
-      <div className="toasts" role="status" aria-live="polite">
+      <div className="toasts">
         {toasts.map((t) => (
-          <div key={t.id} className={`toast toast-${t.tone}`}>
+          <div key={t.id} className={`toast toast-${t.tone}`} role={t.tone === 'error' ? 'alert' : 'status'}>
             {t.text}
           </div>
         ))}

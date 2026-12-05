@@ -7,7 +7,7 @@ Node 22.13+ and no game account, device, or network access.
 
 ```bash
 npm ci
-npm test          # 331 tests: 309 engine, 17 game, 5 web
+npm test          # 337 tests: 311 engine, 17 game, 9 web
 npm run judge     # outage drill -> 8/8 invariants, exit 0
 ```
 
@@ -22,7 +22,7 @@ GitHub Actions on every push ([CI](https://github.com/sukhee-2626/raidledger-sub
 | **Code Quality** | Strict TypeScript across three workspaces; one DB writer; no dead code or misleading comments | `npm run typecheck`; `server/src/repo.ts`; `shared/types.ts`; no `TODO`/`FIXME`/`any` in source |
 | **Security** | Loopback binding, host/origin guards, rate limits, JSON-only writes, zod validation, QuickJS/WASM sandbox, no `eval`/`vm`, no secrets | `npm audit`; `cd server && npx vitest run test/security.test.ts test/http-guards.test.ts test/sandbox.test.ts`; `SECURITY.md` |
 | **Efficiency** | Route-level code splitting; 245 kB initial JS (77 kB gzip); indexed SQLite queries; WAL | `npm run build`; `web/src/App.tsx`; `server/src/db.ts` |
-| **Testing** | 331 tests, including real-process kill/restart recovery, chaos scenarios, and the sandbox red team | `npm test`; `server/test/e2e-*.test.ts`; `server/test/chaos.test.ts` |
+| **Testing** | 337 tests, including real-process kill/restart recovery, chaos scenarios, and the sandbox red team | `npm test`; `server/test/e2e-*.test.ts`; `server/test/chaos.test.ts` |
 | **Accessibility** | Skip link, labelled form fields, ARIA live regions, visible focus, reduced-motion support | `web/src/App.tsx`; `web/src/builder/Inspector.tsx`; `web/src/styles.css` |
 | **Problem Statement Alignment** | The core promise — survive a kill mid-raid without repeating a finished raid or spending a gem — is proven end-to-end | `npm run judge`; the `L1`–`L5`, `REUSE`, and `RECONCILE` lines; `PRD.md` |
 
@@ -37,7 +37,7 @@ GitHub Actions on every push ([CI](https://github.com/sukhee-2626/raidledger-sub
 | "No taps while offline" | Circuit breaker in `server/src/engine/breaker.ts` | Invariant `I8_NO_TAP_WHILE_OPEN`; judge check `L4_BREAKER` |
 | "Connection Lost / Reload popups are handled" | Pixel state machine in `server/src/engine/fsm.ts` | Judge check `L5_POPUP`; `server/test/fsm.test.ts` |
 | "Custom scripts run in a locked sandbox" | QuickJS/WASM, fresh module per evaluation, 200 ms deadline, 16 MiB heap, 256 KiB stack, no host functions | `server/test/sandbox.test.ts` (S1–S11 red team) |
-| "331 automated tests" | 309 engine + 17 game + 5 web | `npm test` |
+| "337 automated tests" | 311 engine + 17 game + 9 web | `npm test` |
 | "Zero vulnerabilities" | Dependency audit | `npm audit` |
 | "Code-split Studio" | `React.lazy` route chunks | `npm run build` output |
 

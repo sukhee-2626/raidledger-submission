@@ -10,7 +10,7 @@ it picks up exactly where it stopped. No finished raid is repeated and no gem is
 
 <br/>
 
-[![Tests](https://img.shields.io/badge/tests-331%20passing-4c9a14?style=flat-square)](#proof)
+[![Tests](https://img.shields.io/badge/tests-337%20passing-4c9a14?style=flat-square)](#proof)
 [![Invariants](https://img.shields.io/badge/invariants-8%2F8%20green-4c9a14?style=flat-square)](#proof)
 [![Gems](https://img.shields.io/badge/gems%20spent-0%20%C2%B7%20locked-e8940c?style=flat-square)](#safety)
 [![Sandbox](https://img.shields.io/badge/scripts-QuickJS%20%2F%20WASM-a41ec0?style=flat-square)](#safety)
@@ -29,7 +29,7 @@ it picks up exactly where it stopped. No finished raid is repeated and no gem is
 </div>
 
 > **Judge's 60-second path:** `npm ci && npm run judge` runs the 10-raid template, kills the server mid-raid, and
-> prints **8/8 invariants pass**. `npm test` runs **331 tests**. No game account, device, or network access is needed.
+> prints **8/8 invariants pass**. `npm test` runs **337 tests**. No game account, device, or network access is needed.
 >
 > **Scope, stated plainly:** the bundled game is a deterministic testbed; RaidLedger never connects to the real game.
 > See the [evaluation guide](docs/EVALUATION.md) for the claim-to-code map and known limitations.
@@ -229,7 +229,7 @@ starts from a clean demo database on every boot.
 | `npm run dev:web` | Start the Studio UI |
 | `npm run judge` | One-command outage drill: runs the 10-raid template, cuts the network and kills the server during raid 4, then checks all eight invariants (exit 0 = survived) |
 | `npm run verify [runId]` | Print the invariant table for a run |
-| `npm test` | Run all 331 tests across `server`, `mock`, and `web` |
+| `npm test` | Run all 337 tests across `server`, `mock`, and `web` |
 | `npm run typecheck` | Strict TypeScript across `server`, `mock`, and `web` |
 | `npm run build` | Build the code-split production Studio bundle (`web/dist`) |
 | `npm start` | Serve `web/dist` and proxy `/api/*` on a single port (`PORT`, default `8080`) |
@@ -242,7 +242,7 @@ open the **Lab** and use *Kill worker*, *Kill server*, *Network down*, *Gem popu
 
 ## <img src="docs/assets/icons/proof.svg" width="28" align="absmiddle"/> Proof
 
-**331 automated tests** (309 engine, 17 game, 5 web), including end-to-end kill-and-restart recovery, chaos
+**337 automated tests** (311 engine, 17 game, 9 web), including end-to-end kill-and-restart recovery, chaos
 scenarios, the sandbox red team and static security scans. Every run can be checked against eight invariants,
 computed the same way by `GET /api/runs/:id/invariants` and `npm run verify`:
 

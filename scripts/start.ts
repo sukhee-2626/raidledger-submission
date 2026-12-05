@@ -19,7 +19,7 @@ import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
 import { createReadStream, existsSync, readdirSync } from 'node:fs';
 import { createServer, request } from 'node:http';
 import { dirname, extname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'web', 'dist');
@@ -51,6 +51,7 @@ const SECURITY_HEADERS = {
   'cross-origin-opener-policy': 'same-origin',
 } as const;
 
+function main(): void {
 if (!existsSync(join(DIST, 'index.html'))) {
   console.error('start: web/dist is missing. Run `npm run build -w web` first.');
   process.exit(1);
@@ -124,7 +125,7 @@ const server = createServer((req, res) => {
       },
     );
     upstream.on('error', () => {
-      if (!res.headersSent) res.writeHead(502, { 'content-type': 'application/json' });
+      if (!res.headersSent) res.writeHead(502, { 'content-type': 'application/json', ...SECURITY_HEADERS });
       res.end(JSON.stringify({ error: 'API_UNAVAILABLE' }));
     });
     // Client went away before the response finished (e.g. a closed SSE tab): drop the upstream request too.
@@ -157,22 +158,6 @@ const server = createServer((req, res) => {
   createReadStream(target).pipe(res);
 });
 
-/** Returns an error code when the public proxy must not forward this /api request. */
-function refuseApi(method: string, path: string, origin: string | undefined, host: string | undefined): string | null {
-  if (!MUTATING.has(method)) return null;
-  if (origin !== undefined) {
-    let originHost: string;
-    try {
-      originHost = new URL(origin).host;
-    } catch {
-      return 'FORBIDDEN_ORIGIN';
-    }
-    if (originHost !== host) return 'FORBIDDEN_ORIGIN';
-  }
-  if (!DEMO_CONTROLS_PUBLIC && DESTRUCTIVE_ROUTE.test(path)) return 'DEMO_CONTROLS_DISABLED';
-  return null;
-}
-
 server.listen(PORT, '0.0.0.0', () => {
   console.log(JSON.stringify({ svc: 'start', pid: process.pid, port: PORT, api: API_PORT, mock: MOCK_PORT, msg: 'studio listening' }));
 });
@@ -187,3 +172,30 @@ function shutdown(code: number) {
 }
 process.on('SIGTERM', () => shutdown(0));
 process.on('SIGINT', () => shutdown(0));
+}
+
+/** Returns an error code when the public proxy must not forward this /api request. */
+export function refuseApi(
+  method: string,
+  path: string,
+  origin: string | undefined,
+  host: string | undefined,
+  demoControlsPublic = DEMO_CONTROLS_PUBLIC,
+): string | null {
+  if (!MUTATING.has(method)) return null;
+  if (origin !== undefined) {
+    let originHost: string;
+    try {
+      originHost = new URL(origin).host;
+    } catch {
+      return 'FORBIDDEN_ORIGIN';
+    }
+    if (originHost !== host) return 'FORBIDDEN_ORIGIN';
+  }
+  if (!demoControlsPublic && DESTRUCTIVE_ROUTE.test(path)) return 'DEMO_CONTROLS_DISABLED';
+  return null;
+}
+
+if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
+  main();
+}

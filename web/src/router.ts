@@ -24,25 +24,41 @@ export type Route =
 
 const VALID_LENSES: ReadonlySet<string> = new Set(['board', 'raids', 'replay', 'raw']);
 
+/** Decode exactly one URL path segment, rejecting malformed escapes and encoded separators. */
+function decodeRouteSegment(segment: string): string | null {
+  try {
+    const value = decodeURIComponent(segment);
+    return /[\\/\u0000-\u001f\u007f]/.test(value) ? null : value;
+  } catch {
+    return null;
+  }
+}
+
 export function parse(pathname: string, search = ''): Route {
   const p = pathname.replace(/\/+$/, '');
   if (p === '' || p === '/') return { name: 'root' };
   if (p === '/build') return { name: 'build', workflowId: DEFAULT_WORKFLOW_ID };
 
   const buildMatch = p.match(/^\/build\/([^/]+)$/);
-  if (buildMatch) return { name: 'build', workflowId: decodeURIComponent(buildMatch[1]!) };
+  if (buildMatch) {
+    const workflowId = decodeRouteSegment(buildMatch[1]!);
+    if (workflowId !== null) return { name: 'build', workflowId };
+    return { name: 'root' };
+  }
 
   if (p === '/runs') return { name: 'runs' };
 
   const runMatch = p.match(/^\/runs\/([^/]+)$/);
   if (runMatch) {
+    const runId = decodeRouteSegment(runMatch[1]!);
+    if (runId === null) return { name: 'root' };
     const qs = new URLSearchParams(search);
     const rawLens = qs.get('lens') ?? 'board';
     const lens: RunLens = VALID_LENSES.has(rawLens) ? (rawLens as RunLens) : 'board';
     const stepId = qs.get('step');
     return {
       name: 'run',
-      runId: decodeURIComponent(runMatch[1]!),
+      runId,
       lens,
       stepId: stepId && stepId.length > 0 ? stepId : null,
     };
